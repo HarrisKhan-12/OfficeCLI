@@ -1,0 +1,6 @@
+# Generated runs. Drafts, assets and manifests are build output, not source —
+# and a run directory contains real prospect names once you point it at a real
+# list. Keep it out of git.
+out/
+__pycache__/
+*.pyc

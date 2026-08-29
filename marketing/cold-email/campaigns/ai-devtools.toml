@@ -1,0 +1,98 @@
+schema = 1
+id = "ai-devtools"
+name = "AI agent & dev-tool companies"
+segment = "Teams shipping coding agents or AI products whose users ask for real Office files."
+# Fastest segment to a reply: they hit this exact wall weekly and can install in one line.
+
+# A row missing ANY of these — or carrying an empty value — is never rendered.
+# It lands in needs-research.csv instead. No generic fallbacks, ever.
+required_fields = ["first_name", "company", "signal_reference", "signal_quote"]
+
+[sender]
+name = "REPLACE ME"
+email = "REPLACE-ME@outreach.example.com"
+reply_to = "REPLACE-ME@outreach.example.com"
+company_legal_name = "REPLACE ME, Inc."
+# CAN-SPAM requires a real physical postal address in every commercial email.
+postal_address = "REPLACE ME — 123 Example St, Suite 4, City, ST 00000, USA"
+unsubscribe_line = "Not relevant? Reply 'no' and I'll close the file — no follow-ups."
+
+[asset]
+kind = "pptx"
+template = "mini_deck"
+filename = "OfficeCLI-for-{{company_slug}}.pptx"
+
+[[touch]]
+id = "t1"
+day = 0
+subject = "{{company}} + .pptx export"
+body = """
+{{first_name}} — saw {{signal_reference}}: "{{signal_quote}}"
+
+Whenever an agent has to hand a user a real .docx/.pptx/.xlsx, the usual path is
+python-pptx or the OpenXML SDK — and the agent is flying blind. No renderer, so it
+can't tell whether the deck it just wrote is broken until a human opens it.
+
+OfficeCLI does both halves: edits the file, then renders it to PNG so the model can
+look at its own output and fix it. Single binary, no Office install.
+
+The attached deck was built by the CLI in {{asset_command_count}} commands. Slide 3 is
+the command list, so you can reproduce it.
+
+Worth ten minutes with whoever owns export at {{company}}?
+
+— {{sender_first_name}}
+"""
+
+[[touch]]
+id = "t2"
+day = 3
+subject = "re: {{company}} + .pptx export"
+body = """
+One thing I should have led with, {{first_name}}: the render loop is the whole point.
+
+  officecli add deck.pptx / --type slide --prop title="Q4"
+  officecli view deck.pptx screenshot -o deck.png
+
+Second command hands the agent a PNG. It sees the overflowing text box, fixes it, looks
+again. That loop is what python-pptx structurally can't give you.
+
+Want me to send the 6-line version your agent would actually run?
+
+— {{sender_first_name}}
+"""
+
+[[touch]]
+id = "t3"
+day = 8
+subject = "docx + xlsx too"
+body = """
+{{first_name}} — last useful thing from me, then I'll stop.
+
+It's not just slides. Same binary, same path syntax, across all three formats:
+
+  Word   — styles, TOC, tracked changes, headers/footers
+  Excel  — 350+ functions with auto-evaluation, pivot tables, charts
+  PPT    — animations, morph transitions, native mermaid diagrams
+
+Apache 2.0, so there's nothing to procure and no per-seat anything.
+
+If export isn't on {{company}}'s roadmap this quarter, just say so and I'll drop it.
+
+— {{sender_first_name}}
+"""
+
+[[touch]]
+id = "t4"
+day = 14
+subject = "closing the file"
+body = """
+{{first_name}} — no reply, so I'll assume this isn't a now problem. Closing it out.
+
+If it becomes one, the install is one line and it's free:
+github.com/iOfficeAI/OfficeCLI
+
+Good luck with {{company}}.
+
+— {{sender_first_name}}
+"""

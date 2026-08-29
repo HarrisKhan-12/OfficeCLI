@@ -1,0 +1,4 @@
+value,kind,reason,added
+derek@optedout.example.com,email,replied 'no' 2026-02-11,2026-02-11
+blockeddomain.example.com,domain,legal requested no contact,2026-01-04
+competitor.example.com,domain,do not contact,2025-11-20

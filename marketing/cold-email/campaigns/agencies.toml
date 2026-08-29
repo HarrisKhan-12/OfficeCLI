@@ -1,0 +1,93 @@
+schema = 1
+id = "agencies"
+name = "Agencies, dev shops & AI consultancies"
+segment = "Teams building client automations who rebuild document export on every engagement."
+# One win compounds: they install it across their whole client book.
+
+required_fields = ["first_name", "company", "signal_reference", "signal_quote"]
+
+[sender]
+name = "REPLACE ME"
+email = "REPLACE-ME@outreach.example.com"
+reply_to = "REPLACE-ME@outreach.example.com"
+company_legal_name = "REPLACE ME, Inc."
+postal_address = "REPLACE ME — 123 Example St, Suite 4, City, ST 00000, USA"
+unsubscribe_line = "Wrong person? Reply 'no' and I'll close the file — no follow-ups."
+
+[asset]
+kind = "docx"
+template = "one_pager"
+filename = "OfficeCLI-{{company_slug}}-brief.docx"
+
+[[touch]]
+id = "t1"
+day = 0
+subject = "the export ticket, every project"
+body = """
+{{first_name}} — {{signal_reference}}: "{{signal_quote}}"
+
+Guessing you've written document export more than once. Most shops have: client wants
+"export to Word/Excel/PowerPoint", someone spends a fortnight on python-pptx, it ships
+at 80%, and the next client gets the same fortnight billed again.
+
+OfficeCLI turns that into a dependency instead of a rebuild. One binary, three formats,
+Apache 2.0 — so you can ship it inside client work without a licence conversation.
+
+Attached is the one-pager, including the honest list of what it won't do.
+
+Does export actually show up across {{company}}'s engagements, or am I pattern-matching
+on the wrong thing?
+
+— {{sender_first_name}}
+"""
+
+[[touch]]
+id = "t2"
+day = 4
+subject = "re: the export ticket, every project"
+body = """
+{{first_name}} — the margin version of the same point:
+
+Document export is work clients expect to pay for and consistently underestimate. If
+the build cost drops to roughly zero, the line item doesn't have to.
+
+The install is one line into whatever agent or pipeline you already run, so the first
+project pays for the evaluation.
+
+Want the 6-line integration snippet?
+
+— {{sender_first_name}}
+"""
+
+[[touch]]
+id = "t3"
+day = 9
+subject = "what it won't do"
+body = """
+{{first_name}} — so this isn't all upside, the limits worth knowing before you'd bet
+client work on it:
+
+  · It's a CLI/SDK, not a WYSIWYG editor — your users don't touch it, your code does.
+  · PDF export goes through a plugin, not the core binary.
+  · Legacy .doc/.hwpx need plugins too.
+  · Rendering is high-fidelity, not pixel-identical to Word on every edge case.
+
+Everything else — docx/xlsx/pptx read, write, render — is in the box.
+
+If that rules it out for {{company}}, genuinely fine, and I'll stop.
+
+— {{sender_first_name}}
+"""
+
+[[touch]]
+id = "t4"
+day = 15
+subject = "closing the file"
+body = """
+{{first_name}} — closing this out, no reply needed.
+
+It's free and it'll be there next time the export ticket lands:
+github.com/iOfficeAI/OfficeCLI
+
+— {{sender_first_name}}
+"""
