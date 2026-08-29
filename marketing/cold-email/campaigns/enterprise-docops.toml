@@ -1,0 +1,91 @@
+schema = 1
+id = "enterprise-docops"
+name = "Enterprise document-automation teams"
+segment = "Ops/finance/legal engineering teams generating recurring reports, contracts and decks."
+# Slowest cycle, biggest deal size. Lead with infrastructure pain, never with features.
+
+required_fields = ["first_name", "company", "signal_reference", "signal_quote", "current_stack"]
+
+[sender]
+name = "REPLACE ME"
+email = "REPLACE-ME@outreach.example.com"
+reply_to = "REPLACE-ME@outreach.example.com"
+company_legal_name = "REPLACE ME, Inc."
+postal_address = "REPLACE ME — 123 Example St, Suite 4, City, ST 00000, USA"
+unsubscribe_line = "Not your area? Reply 'no' and I'll close the file — no follow-ups."
+
+[asset]
+kind = "docx"
+template = "one_pager"
+filename = "OfficeCLI-{{company_slug}}-brief.docx"
+
+[[touch]]
+id = "t1"
+day = 0
+subject = "{{current_stack}} in CI"
+body = """
+{{first_name}} — {{signal_reference}} mentioned "{{signal_quote}}".
+
+The pattern I keep seeing behind that: report generation pinned to {{current_stack}},
+which means a licensed Windows box that can't be containerised, breaks on Office
+updates, and can't run in CI next to everything else you ship.
+
+OfficeCLI is a single self-contained binary — .NET runtime embedded, no Office, no
+COM. It runs in Alpine, in a Lambda, in a GitHub Action. Same commands everywhere.
+
+Attached is a one-page brief with the migration shape and where it doesn't fit
+(worth reading that part).
+
+Is doc generation something {{company}} is actively trying to get off that box?
+
+— {{sender_first_name}}
+"""
+
+[[touch]]
+id = "t2"
+day = 4
+subject = "re: {{current_stack}} in CI"
+body = """
+{{first_name}} — the question I should have asked instead:
+
+When a generated report comes out wrong at {{company}}, how do you currently find out —
+CI, or someone opening the file?
+
+Most teams answer "someone opens it". OfficeCLI renders to PNG/HTML headlessly, so a
+pipeline can diff the rendered output and fail the build instead. That's usually the
+part that sells it internally, not the authoring API.
+
+— {{sender_first_name}}
+"""
+
+[[touch]]
+id = "t3"
+day = 10
+subject = "the boring parts"
+body = """
+{{first_name}} — the due-diligence answers, since they're what actually blocks a swap:
+
+  Licence     Apache 2.0. No per-seat, no runtime fee, no Office licence.
+  Deploy      One binary per platform. No installer, no registry, no COM.
+  Validation  `officecli validate <file>` checks against the OpenXML schema.
+  Fidelity    Built-in renderer; screenshot any page for visual regression.
+  Escape      `dump` emits replayable JSON — your content is never trapped.
+
+If the answer is still no, that's a fine answer — I'd just rather hear it than keep
+guessing.
+
+— {{sender_first_name}}
+"""
+
+[[touch]]
+id = "t4"
+day = 18
+subject = "closing the file"
+body = """
+{{first_name}} — I'll stop here and close this out.
+
+If {{current_stack}} ever becomes the thing blocking a release, it's open source and
+the evaluation is an afternoon: github.com/iOfficeAI/OfficeCLI
+
+— {{sender_first_name}}
+"""

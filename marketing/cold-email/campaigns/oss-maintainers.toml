@@ -1,0 +1,73 @@
+schema = 1
+id = "oss-maintainers"
+name = "Developers with public python-pptx / OpenXML pain"
+segment = "People who wrote a GitHub issue, SO question or blog post about docx/xlsx/pptx libraries."
+# Highest reply rate, lowest volume. Every row is hand-researched — that's the point.
+# Deliberately THREE touches, not four: this audience reads persistence as spam.
+# `company` is NOT required here — many are individuals.
+
+required_fields = ["first_name", "signal_reference", "signal_quote", "signal_url", "current_stack"]
+
+[sender]
+name = "REPLACE ME"
+email = "REPLACE-ME@outreach.example.com"
+reply_to = "REPLACE-ME@outreach.example.com"
+company_legal_name = "REPLACE ME, Inc."
+postal_address = "REPLACE ME — 123 Example St, Suite 4, City, ST 00000, USA"
+unsubscribe_line = "Reply 'no' and you'll never hear from me again."
+
+[asset]
+kind = "docx"
+template = "one_pager"
+filename = "OfficeCLI-{{signal_slug}}.docx"
+
+[[touch]]
+id = "t1"
+day = 0
+subject = "your {{current_stack}} question"
+body = """
+{{first_name}} — you wrote this on {{signal_reference}}:
+
+  "{{signal_quote}}"
+  {{signal_url}}
+
+That's a structural gap in {{current_stack}}, not something you did wrong. It has no
+renderer, so there's no way to check what you built short of opening the file yourself.
+
+I attached a document generated for your case — {{asset_command_count}} commands, no
+Office installed. The commands are on page 2 so you can run it yourself.
+
+Not selling you anything, it's Apache 2.0. Figured you'd want to know it exists.
+
+— {{sender_first_name}}
+"""
+
+[[touch]]
+id = "t2"
+day = 5
+subject = "re: your {{current_stack}} question"
+body = """
+{{first_name}} — quick follow-up and then I'll leave you alone.
+
+If the attachment didn't cover your actual case, send me the input and I'll write the
+commands for it. Costs me ten minutes and it's a useful test of whether the tool holds
+up on real problems.
+
+If you already solved it, I'd genuinely like to know how — I'm collecting the cases
+where the existing libraries fall over.
+
+— {{sender_first_name}}
+"""
+
+[[touch]]
+id = "t3"
+day = 12
+subject = "last one"
+body = """
+{{first_name}} — that's me done, no reply needed.
+
+github.com/iOfficeAI/OfficeCLI if it's ever useful. Good luck with the {{current_stack}}
+thing either way.
+
+— {{sender_first_name}}
+"""
